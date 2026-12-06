@@ -1,5 +1,5 @@
 (defsystem "middleware-metrics"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "middleware-protocol mixins METRICS-HANDLER and HEALTH-HANDLER: /metrics from telemetry-protocol, request duration per route and status, /healthz and /readyz from registered checks"
   :author "egao1980"
   :license "MIT"

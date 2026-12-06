@@ -15,8 +15,8 @@ Metrics and health endpoints for [middleware-protocol](https://github.com/egao19
 (stack-telemetry:use-aggregating-telemetry)
 
 (defvar *app*
-  (stack-middleware:make-handler '(stack-middleware-metrics:metrics-handler
-                                   stack-middleware-metrics:health-handler
+  (stack-middleware:make-handler '(stack-middleware-metrics:health-handler
+                                   stack-middleware-metrics:metrics-handler
                                    stack-middleware:error-handler
                                    stack-middleware-clack:clack-handler)
                                  :app #'my-clack-app
@@ -29,7 +29,7 @@ Metrics and health endpoints for [middleware-protocol](https://github.com/egao19
 ;; GET /readyz  → [+]disk ok / [+]db ok / readyz check passed
 ```
 
-Put `metrics-handler` outside `error-handler` so mapped errors (500s) are counted.
+Put `health-handler` outside `metrics-handler` so liveness and readiness probes stay out of the request metrics, and `metrics-handler` outside `error-handler` so mapped errors (500s) are counted.
 
 ```sh
 cl-repo test --system middleware-metrics
@@ -37,6 +37,7 @@ cl-repo test --system middleware-metrics
 
 ## Changes
 
+- 0.1.1: README example puts `health-handler` outside `metrics-handler`, so probes are not counted (#2).
 - 0.1.0: `metrics-handler` and `health-handler` ([middleware-protocol#7](https://github.com/egao1980/middleware-protocol/issues/7)).
 
 ## License

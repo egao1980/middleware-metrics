@@ -46,7 +46,8 @@
 ;;;;     produced, and returns the response unchanged (EQ). A response with no
 ;;;;     status (RESPONSE-STATUS NIL) is not recorded.
 ;;;;   * A condition from an inner layer propagates and nothing is recorded:
-;;;;     put this mixin outside ERROR-HANDLER to count mapped errors.
+;;;;     put this mixin outside ERROR-HANDLER to count mapped errors, and
+;;;;     inside HEALTH-HANDLER to keep probes out.
 ;;;;   Other request classes pass through.
 ;;;;
 ;;;; REQUEST-ROUTE request → string or NIL
