@@ -105,3 +105,17 @@
     (handle h (%request :get "/x"))
     (let ((f (%family backend +duration+)))
       (ok (= 2 (%sample f "http_server_request_duration_seconds_count")) "an outer metrics-handler records /healthz too"))))
+
+(deftest readme-order-does-not-count-probes
+  ;; middleware-metrics#2: the README stack, HEALTH-HANDLER outside
+  ;; METRICS-HANDLER: probes are answered before the histogram sees them.
+  (let* ((backend (tel:make-aggregating-telemetry-backend))
+         (h (make-handler '(health-handler metrics-handler error-handler clack-handler)
+                          :app (%app) :metrics-backend backend)))
+    (ok (= 200 (first (handle h (%request :get "/healthz")))))
+    (ok (= 200 (first (handle h (%request :get "/readyz")))))
+    (handle h (%request :get "/x"))
+    (let ((f (%family backend +duration+)))
+      (ok (= 1 (%sample f "http_server_request_duration_seconds_count")) "only /x counted"))
+    (ok (%contains (%body (handle h (%request :get "/metrics"))) "http_server_request_duration_seconds")
+        "/metrics still served from inside health-handler")))
