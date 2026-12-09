@@ -1,7 +1,7 @@
 (defsystem "middleware-metrics"
   :version "0.1.1"
   :description "middleware-protocol mixins METRICS-HANDLER and HEALTH-HANDLER: /metrics from telemetry-protocol, request duration per route and status, /healthz and /readyz from registered checks"
-  :author "egao1980"
+  :author "Nikolai Matiushev"
   :license "MIT"
   :depends-on ((:version "middleware-protocol" "0.4.0")
                (:version "middleware-backend-clack" "0.2.0")
