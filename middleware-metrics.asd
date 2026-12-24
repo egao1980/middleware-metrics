@@ -19,7 +19,8 @@
   :depends-on ("middleware-metrics"
                "middleware-backend-clack"
                "telemetry-protocol"
-               "rove")
+               (:version "rove" "0.15.1")
+               (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
